@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Table</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="controls">
+            <div class="search-container">
+                <input 
+                    id="searchInput" 
+                    type="text" 
+                    placeholder="Поиск по ФИО директора..." 
+                    class="search-input"
+                />
+            </div>
+            <button id="addBtn" class="btn btn--primary">Добавить</button>
+        </div>
+
+        <table class="org-table">
+            <thead>
+                <tr>
+                    <th data-sort="name" class="sortable">
+                        Название
+                        <span class="sort-icon">↕</span>
+                    </th>
+                    <th data-sort="director" class="sortable">
+                        ФИО директора
+                        <span class="sort-icon">↕</span>
+                    </th>
+                    <th>Номер телефона</th>
+                    <th>Адрес</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Данные -->
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <button id="prevBtn" class="btn btn--secondary">Назад</button>
+            <span id="pageInfo">Страница 1 из 1</span>
+            <button id="nextBtn" class="btn btn--secondary">Вперед</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <h3 id="modalTitle">Добавить организацию</h3>
+            <div class="form">
+                <input id="nameInput" placeholder="Название" />
+                <input id="directorInput" placeholder="ФИО директора" />
+                <input id="phoneInput" placeholder="+7 (999) 999-99-99" class="phone-input" />
+                <input id="cityInput" placeholder="Город" />
+                <input id="streetInput" placeholder="Улица" />
+                <input id="houseInput" placeholder="Дом" />
+            </div>
+            <div class="modal-actions">
+                <button id="cancelBtn" class="btn btn--secondary">Отмена</button>
+                <button id="saveBtn" class="btn btn--primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.ts" type="module"></script>
+</body>
+</html>
