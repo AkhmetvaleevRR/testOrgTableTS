@@ -1,19 +1,4 @@
-interface Address {
-    city: string;
-    street: string;
-    house: string;
-}
-
-interface Organization {
-    id: number;
-    name: string;
-    director: string;
-    phone: string;
-    address: Address;
-}
-
-type SortField = 'name' | 'director';
-type SortDirection = 'asc' | 'desc';
+import { Address, Organization, SortField, SortDirection } from './types.js';
 
 class OrganizationStore {
     private organizations: Organization[] = [];
